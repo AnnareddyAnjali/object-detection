@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExcelR Style Placement Section</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .modal {
+      display: none;
+    }
+    .modal.active {
+      display: flex;
+    }
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-scroll {
+      animation: scroll 20s linear infinite;
+    }
+  </style>
+</head>
+
+<body class="bg-white text-gray-800">
+  <!-- Why ExcelR Section -->
+  <section class="py-16 px-4 bg-gray-100 text-center">
+    <h2 class="text-3xl font-bold mb-4">Why ExcelR?</h2>
+    <p class="max-w-2xl mx-auto text-lg">ExcelR offers world-class training, mentorship from industry leaders, and unmatched placement support, making it the perfect choice for career growth in tech and analytics.</p>
+  </section>
+
+  <!-- Placement Highlights -->
+  <section class="py-16 px-4 text-center">
+    <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-5 gap-6">
+      <div>
+        <p class="text-2xl font-bold counter" data-target="800">0</p>
+        <p class="text-sm text-gray-500">Companies Hiring</p>
+      </div>
+      <div>
+        <p class="text-2xl font-bold counter" data-target="4500">0</p>
+        <p class="text-sm text-gray-500">Students Placed</p>
+      </div>
+      <div>
+        <p class="text-2xl font-bold counter" data-target="1.5">0</p>
+        <p class="text-sm text-gray-500">Highest Package (Cr)</p>
+      </div>
+      <div>
+        <p class="text-2xl font-bold counter" data-target="1200">0</p>
+        <p class="text-sm text-gray-500">Industry Experts</p>
+      </div>
+      <div>
+        <p class="text-2xl font-bold counter" data-target="500">0</p>
+        <p class="text-sm text-gray-500">Highest Salary Hike (%)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hiring Companies Carousel -->
+  <section class="py-10 px-4 text-center bg-gray-50">
+    <h3 class="text-2xl font-semibold mb-6">Get offers from <span class="text-blue-600">800+</span> top companies</h3>
+    <div class="overflow-hidden">
+      <div class="flex gap-16 items-center animate-scroll w-max">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/4f/Salesforce.com_logo.svg" class="h-10" alt="Salesforce">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" class="h-10" alt="Amazon">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Meta_Platforms_Inc._logo.svg" class="h-10" alt="Meta">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" class="h-10" alt="Google">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" class="h-10" alt="Microsoft">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/f/f1/PhonePe_Logo.svg" class="h-10" alt="PhonePe">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/TCS_New_Logo.svg" class="h-10" alt="TCS">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Walmart_logo.svg" class="h-10" alt="Walmart">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e8/Zoho_logo.svg" class="h-10" alt="Zoho">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2e/Paytm_logo.svg" class="h-10" alt="Paytm">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Accenture_Logo.svg" class="h-10" alt="Accenture">
+      </div>
+    </div>
+    <button onclick="toggleModal()" class="mt-8 px-6 py-2 bg-blue-600 text-white font-semibold rounded-md hover:bg-blue-700">See Placement Report</button>
+  </section>
+
+  <!-- Testimonial Slider -->
+  <section class="py-16 px-4 bg-white">
+    <h3 class="text-2xl font-semibold text-center mb-6">What Our Students Say</h3>
+    <div class="max-w-3xl mx-auto">
+      <div id="testimonial-slider" class="overflow-hidden relative">
+        <div id="slides" class="flex transition-transform duration-700 ease-in-out">
+          <div class="min-w-full text-center px-4">
+            <p class="text-lg italic">"ExcelR helped me land my dream job. The placement support was phenomenal!"</p>
+            <p class="mt-2 font-semibold">- Priya Sharma</p>
+          </div>
+          <div class="min-w-full text-center px-4">
+            <p class="text-lg italic">"I loved the mentorship and real-time projects. Highly recommended!"</p>
+            <p class="mt-2 font-semibold">- Arjun Mehta</p>
+          </div>
+          <div class="min-w-full text-center px-4">
+            <p class="text-lg italic">"Top-class training with strong placement guidance. A great experience overall."</p>
+            <p class="mt-2 font-semibold">- Nisha Verma</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Registration Form Section (Hidden Modal Form) -->
+  <div id="modal" class="modal fixed inset-0 bg-black bg-opacity-50 justify-center items-center z-50">
+    <div class="bg-white rounded-lg shadow-lg max-w-lg w-full p-6">
+      <h3 class="text-2xl font-semibold mb-4 text-center">See Placement Report</h3>
+      <form class="grid gap-4">
+        <input type="text" placeholder="Enter your full name" class="border p-3 rounded w-full" required>
+        <input type="email" placeholder="Enter your email" class="border p-3 rounded w-full" required>
+        <input type="tel" placeholder="Enter your phone number" class="border p-3 rounded w-full" required>
+        <select class="border p-3 rounded w-full" required>
+          <option value="">What is your highest qualification?</option>
+          <option value="Bachelors">Bachelors</option>
+          <option value="Masters">Masters</option>
+          <option value="PhD">PhD</option>
+        </select>
+        <select class="border p-3 rounded w-full" required>
+          <option value="">Graduation Year</option>
+          <option value="2020">2020</option>
+          <option value="2021">2021</option>
+          <option value="2022">2022</option>
+          <option value="2023">2023</option>
+          <option value="2024">2024</option>
+          <option value="2025">2025</option>
+        </select>
+        <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded hover:bg-blue-700">Submit</button>
+        <button type="button" onclick="toggleModal()" class="text-sm text-red-600 underline">Close</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-300 py-8 px-4 text-center">
+    <p class="text-sm">&copy; 2025 ExcelR | All rights reserved.</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Counter Animation
+    const counters = document.querySelectorAll('.counter');
+    counters.forEach(counter => {
+      const target = +counter.getAttribute('data-target');
+      const isDecimal = target % 1 !== 0;
+      const step = target / 100;
+      let count = 0;
+
+      const updateCount = () => {
+        if (count < target) {
+          count += step;
+          counter.textContent = isDecimal ? count.toFixed(1) : Math.ceil(count);
+          setTimeout(updateCount, 20);
+        } else {
+          counter.textContent = isDecimal ? target.toFixed(1) : target;
+        }
+      };
+      updateCount();
+    });
+
+    // Modal Popup
+    function toggleModal() {
+      const modal = document.getElementById('modal');
+      modal.classList.toggle('active');
+    }
+
+    // Testimonial Slider
+    let currentSlide = 0;
+    const slides = document.getElementById('slides');
+    const totalSlides = slides.children.length;
+
+    setInterval(() => {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+    }, 4000);
+  </script>
+</body>
+
+</html>
